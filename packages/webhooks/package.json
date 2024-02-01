@@ -1,0 +1,13 @@
+{
+  "name": "@sunbrook/webhooks",
+  "version": "2.4.2",
+  "type": "module",
+  "description": "Partner webhook verification and retry helpers for Sunbrook integrations",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
