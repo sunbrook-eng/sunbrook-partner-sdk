@@ -1,0 +1,13 @@
+{
+  "name": "@sunbrook/edi-kit",
+  "version": "2.4.2",
+  "type": "module",
+  "description": "X12 850/856/810 and GS1-128 parser SDK for Sunbrook partners",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
