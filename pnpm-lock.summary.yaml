@@ -1,3 +1,4 @@
 # Pinned dependencies for sunbrook-partner-sdk (managed by dependabot)
 pino==9.6.0
 tsup==8.3.6
+typescript==5.7.3
