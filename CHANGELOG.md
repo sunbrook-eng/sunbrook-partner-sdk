@@ -2,6 +2,29 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [1.2.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v1.1.0...v1.2.0) (2024-04-29)
+
+### Features
+
+* Add webhook retry-header test suite and sample delivery harness ([#17](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/17)) ([9e317ac](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317ac306297ae59d7619e396edc872cc9e4dd9))
+* Add edi-kit X12 850 and 856 getting-started guide and runnable snippet ([#22](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/22)) ([9e314c7](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e314c7a9fe39e0d140954de45aaa7fc9e2970a6))
+* feat(core): add exponential backoff and decorrelated jitter retry helper ([#27](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/27)) ([9e31e29](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e291826b0f38040375329d6285940d581b6d))
+
+### Bug Fixes
+
+* Wire AbortSignal.timeout into SunbrookHttpClient and map AbortError to SunbrookTimeoutError ([#15](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/15)) ([9e3111d](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3111d31a508afe866de46ae8e616647fbbd51f))
+
+### Maintenance & Testing
+
+* Document local webhook delivery-id deduplication and retention patterns ([#26](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/26)) ([9e31e70](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e70f8bc66f1a0a8c0f0de1464f41fc42cc4c))
+
+### Dependencies
+
+* ci(deps): bump actions/checkout from 4.1.7 to 4.2.2 ([#16](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/16)) ([9e31acf](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31acfccd2910ba528c55eb4ab5f208a20a5136))
+* build(deps): bump yaml from 2.5.1 to 2.7.0 ([#20](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/20)) ([9e31278](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31278b90693ce7f80e52f2fadb28d68f55e766))
+* build(deps-dev): bump eslint from 9.12.0 to 9.19.0 ([#24](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/24)) ([9e31a9e](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31a9ead2f6d3ca333a4947002cd5951f976ee5))
+* build(deps): bump jose from 5.8.0 to 5.9.6 ([#28](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/28)) ([9e31678](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31678085e36b9bebae010dd62c5d032d5b8af8))
+
 ## [1.1.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v1.0.0...v1.1.0) (2024-03-14)
 
 ### Features
