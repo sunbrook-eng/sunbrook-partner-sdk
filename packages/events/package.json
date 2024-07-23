@@ -1,0 +1,13 @@
+{
+  "name": "@sunbrook/events",
+  "version": "2.4.2",
+  "type": "module",
+  "description": "Partner async event stream client for Sunbrook integrations",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
