@@ -7,6 +7,7 @@ export interface ParsedIsaHeader {
   receiverId: string;
   interchangeDate: string;
   interchangeTime: string;
+  repetitionSeparator: string | null;
   versionNumber: string;
   controlNumber: string;
   usageIndicator: string;
@@ -24,7 +25,6 @@ export function parseIsaHeader(rawInput: string): ParsedIsaHeader {
   let segment = trimmed.charAt(105);
   let bodyStartOffset = 106;
 
-  // Some legacy EDI translators emit an extra trailing element separator before the segment terminator.
   if (segment === element && trimmed.length >= 107) {
     segment = trimmed.charAt(106);
     bodyStartOffset = 107;
@@ -38,6 +38,9 @@ export function parseIsaHeader(rawInput: string): ParsedIsaHeader {
     throw new X12EnvelopeError(`Expected 16 ISA fields, found ${fields.length - 1}`, 0, "ISA");
   }
   subElement = fields[16].charAt(0) || subElement;
+  const versionNumber = fields[12].trim();
+  const rawIsa11 = fields[11];
+  const repetitionSeparator = versionNumber >= "00402" && rawIsa11.length === 1 ? rawIsa11 : null;
 
   return {
     senderQualifier: fields[5].trim(),
@@ -46,10 +49,17 @@ export function parseIsaHeader(rawInput: string): ParsedIsaHeader {
     receiverId: fields[8].trim(),
     interchangeDate: fields[9].trim(),
     interchangeTime: fields[10].trim(),
-    versionNumber: fields[12].trim(),
+    repetitionSeparator,
+    versionNumber,
     controlNumber: fields[13].trim(),
     usageIndicator: fields[15].trim(),
     delimiters: { element, subElement, segment },
     bodyStartOffset,
   };
+}
+
+export function splitRepeatedElement(value: string, repetitionSeparator: string | null): string[] {
+  if (!value) return [];
+  if (!repetitionSeparator) return [value];
+  return value.split(repetitionSeparator);
 }
