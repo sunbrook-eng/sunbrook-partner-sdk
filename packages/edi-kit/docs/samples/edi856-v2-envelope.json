@@ -1,0 +1,32 @@
+{
+  "description": "Canonical EDI-856 v2.0.0 tokenized envelope snapshot with string-safe MAN*GM SSCC marks",
+  "schemaVersion": "2.0.0",
+  "transactionSet": "856",
+  "standard": "004010",
+  "interchangeControlNumber": "000001042",
+  "senderId": "SUNBROOKDIST",
+  "receiverId": "MIDWESTGROCER",
+  "shipmentId": "ASN-20240514-01",
+  "shipDate": "2024-05-14",
+  "carrierScac": "SAIA",
+  "billOfLading": "BOL-994012",
+  "shipFromGln": "0081234000017",
+  "shipToGln": "0074501000042",
+  "pallets": [
+    {
+      "hlId": "3",
+      "parentHlId": "2",
+      "manMarkQualifier": "GM",
+      "manMarkValue": "000081234500000016",
+      "cartonCount": 1,
+      "items": [
+        {
+          "hlId": "5",
+          "upc": "081234510012",
+          "casesShipped": 24,
+          "unitOfMeasure": "CA"
+        }
+      ]
+    }
+  ]
+}
