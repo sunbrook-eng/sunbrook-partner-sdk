@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunbrook.example/schemas/edi-kit/v2/edi856-shipment.schema.json",
+  "title": "Sunbrook EDI-856 v2 Envelope",
+  "description": "JSON Schema contract for downstream v2.0.0 EDI-856 tokenized shipments and 18-digit MAN*GM SSCC marks",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "transactionSet",
+    "interchangeControlNumber",
+    "shipmentId",
+    "shipDate",
+    "pallets"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "2.0.0" },
+    "transactionSet": { "const": "856" },
+    "standard": { "enum": ["004010", "005010"] },
+    "interchangeControlNumber": { "type": "string", "pattern": "^[0-9]{9}$" },
+    "shipmentId": { "type": "string", "minLength": 1 },
+    "shipDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "carrierScac": { "type": "string", "minLength": 2, "maxLength": 4 },
+    "pallets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hlId", "manMarkQualifier", "manMarkValue"],
+        "properties": {
+          "hlId": { "type": "string" },
+          "manMarkQualifier": { "const": "GM" },
+          "manMarkValue": { "type": "string", "pattern": "^[0-9]{18}$" }
+        }
+      }
+    }
+  }
+}
