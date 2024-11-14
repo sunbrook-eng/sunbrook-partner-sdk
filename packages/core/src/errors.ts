@@ -1,3 +1,24 @@
+const REDACTED_HEADER_NAMES = new Set([
+  "authorization",
+  "proxy-authorization",
+  "x-api-key",
+  "x-sunbrook-api-key",
+  "cookie",
+  "set-cookie",
+]);
+
+export function redactHeaders(headers?: Record<string, string>): Record<string, string> | undefined {
+  if (!headers) {
+    return undefined;
+  }
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(headers)) {
+    const lower = key.toLowerCase();
+    out[key] = REDACTED_HEADER_NAMES.has(lower) || lower.endsWith("-token") ? "[REDACTED]" : value;
+  }
+  return out;
+}
+
 export interface SunbrookErrorOptions {
   readonly code: string;
   readonly retryable?: boolean;
@@ -54,7 +75,7 @@ export class SunbrookHttpError extends SunbrookError {
     this.statusCode = options.statusCode;
     this.method = options.method;
     this.url = options.url;
-    this.requestHeaders = options.requestHeaders;
+    this.requestHeaders = redactHeaders(options.requestHeaders);
   }
 
   override toJSON(): Record<string, unknown> {
