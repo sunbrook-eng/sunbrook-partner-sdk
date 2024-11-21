@@ -2,6 +2,34 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.0.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v1.4.0...v2.0.0) (2024-11-21)
+
+### Features
+
+* Expose ISA11 repetition separator on X12 005010 interchanges ([#84](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/84)) ([9e317c7](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317c7837a2470c5b89a1723e894ec7c03f41fe))
+* Add webhook delivery-log retention and event replay-buffer test suites ([#92](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/92)) ([9e31f74](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31f74e963aa7b5beb818871bc2f9ca147e23a7))
+* Add failed webhook sliding-window retry and retention queue tests ([#96](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/96)) ([9e31cb4](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31cb4d72a22950ff29cd996cad45e5c01be6a8))
+* Add Node 18 to Node 20 migration examples for v2.0.0 ([#97](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/97)) ([9e31769](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31769b1f1cf478cbd6ab9738d851b616860398))
+* Switch packages/core response parsing to strict Zod schemas and redact auth headers in errors ([#107](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/107)) ([9e3180c](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3180c3d3fb6fd1dd388f794c0d9bf5a5b79ba7))
+
+### Bug Fixes
+
+* Bind ephemeral port 0 in events SSE test server helper ([#88](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/88)) ([9e31dd6](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31dd6464f985a7cc4d0029522e1d99dc070c9b))
+
+### Maintenance & Testing
+
+* Add v2.0.0 Node 20 and Zod cutover guide and JSON schema for EDI-856 envelopes ([#106](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/106)) ([9e3172b](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3172bdb79c5c0aebf0644c748d0527e006ff1b))
+
+### Dependencies
+
+* build(deps): bump yaml from 2.7.0 to 2.7.1 ([#82](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/82)) ([9e314ea](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e314eade9869dfe7a987f47f61d99bb0942b22b))
+* build(deps-dev): bump eslint from 9.19.0 to 9.19.1 ([#87](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/87)) ([9e31fb8](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31fb8534925231053a1af51b0cde1a48386308))
+* build(deps): bump jose from 5.9.6 to 5.9.7 ([#90](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/90)) ([9e31c5a](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c5a1f5950417f8a07bebc63537d00c0a41e2))
+* build(deps): bump pg from 8.13.3 to 8.13.4 ([#94](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/94)) ([9e31f59](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31f59ff37eb355611b3b3e0a5e185a1b800a6c))
+* build(deps): bump fastify from 5.2.1 to 5.3.2 ([#100](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/100)) ([9e31771](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31771d0303f94149076d8d2c8e18f658582477))
+* build(deps): bump undici from 6.21.1 to 7.3.0 ([#101](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/101)) ([9e31bea](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31bea62990a3ff2ffc28864247d5d187ef3fe7))
+* build(deps): bump zod from 3.24.2 to 3.24.3 ([#108](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/108)) ([9e31f1f](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31f1f7bab2f29d218664da61e20bb82ee864ca))
+
 ## [1.4.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v1.2.0...v1.4.0) (2024-09-05)
 
 ### Features
