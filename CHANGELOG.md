@@ -2,6 +2,31 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.1.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.0.0...v2.1.0) (2025-01-09)
+
+### Features
+
+* Add v2.0.0 strict Zod webhook envelope and retention metadata tests ([#119](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/119)) ([9e31ead](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31ead68d70cb09755d7a1ca03a6dcb2c0c5af5))
+* feat(partner-mtls): add TLS 1.3 mutual-TLS Undici dispatcher and PEM loader ([#133](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/133)) ([9e311cd](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e311cd26c08a29fec9a341bf390ba79d306c0af))
+
+### Bug Fixes
+
+* Isolate edi-kit dual ESM/CJS export smoke test from tsup clean step ([#118](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/118)) ([9e31e15](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e15cfeb2910cf42dcf46fd5d3add229d7844))
+* Isolate per-package mkdtemp directories in CI pack smoke ([#120](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/120)) ([9e31126](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31126dfe68e53bb30a31207a4343744f37e5cf))
+* Run core ESM/CJS exports check after tsup finishes writing dist/ ([#126](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/126)) ([9e311a9](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e311a92911241fb78f2a1ee7b27a6c8e668b7d3))
+* Freeze reference timestamps in replay-buffer retention and failed-delivery tests ([#131](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/131)) ([9e31c3c](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c3ce707c1ee520f4fe5bfd58301fdbac84de))
+
+### Maintenance & Testing
+
+* Add v2.0.0 core error handling and strict Zod validation guide ([#127](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/127)) ([9e31de1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31de11a78197bb9b1edc29401257828ce15985))
+
+### Dependencies
+
+* build(deps-dev): bump vitest from 2.1.8 to 2.1.9 ([#110](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/110)) ([9e31d73](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31d73663e0df30eba91b5e0f159824fae7ed73))
+* ci(deps): bump actions/setup-node from 4.2.0 to 4.2.1 ([#123](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/123)) ([9e31049](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3104987bb5ab0679a6aa32e425637b9676cfe1))
+* build(deps): bump ioredis from 5.5.0 to 5.5.1 ([#130](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/130)) ([9e311a0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e311a0383bab42d15a71c7a5f4dd5cb202995ac))
+* build(deps): bump pino from 9.6.1 to 9.6.2 ([#132](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/132)) ([9e312d4](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e312d45150d5875e4e3b6f898ec8f6eb2c4fa92))
+
 ## [2.0.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v1.4.0...v2.0.0) (2024-11-21)
 
 ### Features
