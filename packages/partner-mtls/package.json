@@ -1,0 +1,13 @@
+{
+  "name": "@sunbrook/partner-mtls",
+  "version": "2.4.2",
+  "type": "module",
+  "description": "Mutual-TLS HTTP transport helper for Sunbrook B2B partner gateways",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
