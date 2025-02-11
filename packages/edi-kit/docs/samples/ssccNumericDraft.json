@@ -1,0 +1,11 @@
+{
+  "shipmentId": "ASN-20250211-DRAFT",
+  "note": "Draft numeric encoding rejected because IEEE-754 doubles corrupt 18-digit SSCC values",
+  "pallets": [
+    {
+      "hlId": "3",
+      "ssccLeadingZeros": 4,
+      "ssccNumeric": 81234500000016
+    }
+  ]
+}
