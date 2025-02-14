@@ -2,6 +2,29 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.1.1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.1.0...v2.1.1) (2025-02-14)
+
+### Features
+
+* Add TLS 1.3 client-certificate loopback test harness and onboarding guide for partner-mtls ([#142](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/142)) ([9e31efb](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31efb59164152cd4c51d539abf67888b78342e))
+* Add bounded ring-buffer eviction tests and retention sizing notes ([#145](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/145)) ([9e31c04](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c044fd8d2611a8e5117e4f31c956cea4209d))
+
+### Bug Fixes
+
+* Capture raw Buffer before JSON parsing in Express and Next.js webhook HMAC-SHA256 examples ([#156](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/156)) ([9e31136](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e311361a150898a0cb3aaa9942b802be41bbe79))
+* Use req.arrayBuffer() raw Buffer in Next.js App Router webhook snippet (v2.1.1) ([#157](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/157)) ([9e31f27](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31f273e697919a014269bd23aa3d1c97d7320f))
+
+### Maintenance & Testing
+
+* Use ephemeral port 0 in partner-mtls loopback TLS test harness ([#146](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/146)) ([9e31d8a](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31d8a15cd07c8f5e70bab7914a7955cc3d74ba))
+
+### Dependencies
+
+* build(deps-dev): bump tsup from 8.3.7 to 8.3.8 ([#135](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/135)) ([9e3105e](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3105e965b139ef925d1e2930aba24333ea4beb))
+* build(deps-dev): bump typescript from 5.7.4 to 5.7.5 ([#139](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/139)) ([9e317e3](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317e34394785e32438c7e8a9e9299eb6318964))
+* ci(deps): bump actions/checkout from 4.2.3 to 4.2.4 ([#147](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/147)) ([9e3178a](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3178adca05c621ba791eff25a3bf3fd4ce56e6))
+* build(deps): bump yaml from 2.7.1 to 2.7.2 ([#155](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/155)) ([9e31445](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3144556db3968ffc5236faafb8ce8a4c12beb1))
+
 ## [2.1.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.0.0...v2.1.0) (2025-01-09)
 
 ### Features
