@@ -1,0 +1,38 @@
+{
+  "description": "Expected string-safe tokenized MAN*GM SSCC-18 pallet marks from EDI-856 sample payloads",
+  "samples": [
+    {
+      "file": "edi856-sscc-single-pallet.edi",
+      "shipmentId": "ASN-20250218-101",
+      "pallets": [
+        {
+          "hlId": "3",
+          "manQualifier": "GM",
+          "rawMark": "000081234500000016",
+          "normalizedCode": "000081234500000016",
+          "itemCount": 1
+        }
+      ]
+    },
+    {
+      "file": "edi856-sscc-multi-pallet.edi",
+      "shipmentId": "ASN-20250218-102",
+      "pallets": [
+        {
+          "hlId": "3",
+          "manQualifier": "GM",
+          "rawMark": "000081234500000023",
+          "normalizedCode": "000081234500000023",
+          "itemCount": 1
+        },
+        {
+          "hlId": "5",
+          "manQualifier": "GM",
+          "rawMark": "(00)000081234500000030",
+          "normalizedCode": "000081234500000030",
+          "itemCount": 1
+        }
+      ]
+    }
+  ]
+}
