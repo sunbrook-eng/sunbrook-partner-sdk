@@ -1,7 +1,9 @@
-export const DEFAULT_MAX_WEBHOOK_PAYLOAD_BYTES = 262_144; // 256 KB
+export const DEFAULT_MAX_WEBHOOK_PAYLOAD_BYTES = 524_288; // 512 KB
 
 export interface PayloadCapOptions {
   readonly maxBytes?: number;
+  readonly softLimitBytes?: number;
+  readonly onSoftLimit?: (actualBytes: number, softLimitBytes: number) => void;
 }
 
 export class PayloadTooLargeError extends Error {
@@ -35,6 +37,9 @@ export function assertWebhookPayloadSize(
   if (actualBytes > maxBytes) {
     throw new PayloadTooLargeError(actualBytes, maxBytes);
   }
+  if (options.softLimitBytes !== undefined && actualBytes > options.softLimitBytes) {
+    options.onSoftLimit?.(actualBytes, options.softLimitBytes);
+  }
   return actualBytes;
 }
 
@@ -43,9 +48,11 @@ export function checkContentLengthHeader(
   options: PayloadCapOptions = {},
 ): void {
   if (!contentLengthHeader) return;
-  const parsed = Number.parseInt(contentLengthHeader, 10);
+  const trimmed = contentLengthHeader.trim();
+  if (!/^\d+$/.test(trimmed)) return;
+  const parsed = Number.parseInt(trimmed, 10);
   const maxBytes = options.maxBytes ?? DEFAULT_MAX_WEBHOOK_PAYLOAD_BYTES;
-  if (Number.isFinite(parsed) && parsed > maxBytes) {
+  if (Number.isSafeInteger(parsed) && parsed > maxBytes) {
     throw new PayloadTooLargeError(parsed, maxBytes);
   }
 }
