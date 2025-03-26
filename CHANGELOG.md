@@ -2,6 +2,25 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.1.3](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.1.1...v2.1.3) (2025-03-26)
+
+### Features
+
+* Bump default webhook payload cap to 512 KB and tighten Content-Length validation ([#166](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/166)) ([9e31712](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31712d3aa8c1d4cbcbce5cbbf7b56c519e4167))
+* Update webhook payload-cap tests and docs for 512 KB ceiling ([#167](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/167)) ([9e31b6e](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31b6e6fb31b51991a6eedf3cffe38c02eb79b8))
+* Add extractPalletLotInfo() GS1-128 pallet-lot and expiration extraction helper ([#180](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/180)) ([9e31e51](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e51807d0607cdc9cdcb4fe0f00f8c77fc247))
+
+### Maintenance & Testing
+
+* Add EDI-856 and SSCC-18 string-safe partner sample payloads and pallet guide ([#160](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/160)) ([9e31def](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31deff8aa4a0a5eca4a598d90feba8f9af9e7a))
+* Replace wall-clock sleeps with virtual timestamps in BurstLimiter tests ([#178](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/178)) ([9e31ad9](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31ad9693ca0e830f8ce60ec2b8aa498ed0f1a2))
+
+### Dependencies
+
+* build(deps-dev): bump eslint from 9.19.1 to 9.19.2 ([#163](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/163)) ([9e313df](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e313dfcc206b987c0de6b66c12034e3a8a4a415))
+* build(deps): bump jose from 5.9.7 to 5.9.8 ([#169](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/169)) ([9e31164](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3116490b076cebe7030aad1e91227735e63492))
+* build(deps): bump pg from 8.13.4 to 8.13.5 ([#175](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/175)) ([9e31ad7](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31ad7442bed867e24c745ce48171eb049cd43f))
+
 ## [2.1.1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.1.0...v2.1.1) (2025-02-14)
 
 ### Features
