@@ -1,0 +1,27 @@
+{
+  "standard": "EDI-856",
+  "description": "Reference MAN segment qualifiers for EDI-856 SSCC-18 pallet and carrier marks",
+  "qualifiers": [
+    {
+      "code": "GM",
+      "name": "GS1-128 SSCC-18",
+      "hlLevels": ["T", "P"],
+      "stringSafeRequired": true,
+      "description": "18-digit Serial Shipping Container Code on pallet or master-carton labels"
+    },
+    {
+      "code": "CP",
+      "name": "Carrier-Assigned Package ID",
+      "hlLevels": ["T", "P"],
+      "stringSafeRequired": true,
+      "description": "Carrier PRO or tracking identifier carried alongside MAN*GM on cross-dock ASNs"
+    },
+    {
+      "code": "UC",
+      "name": "Secondary Container Barcode",
+      "hlLevels": ["P"],
+      "stringSafeRequired": true,
+      "description": "Carton-level barcode nested beneath a pallet Tare loop"
+    }
+  ]
+}
