@@ -2,6 +2,37 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.2.1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.1.3...v2.2.1) (2025-06-18)
+
+### Features
+
+* Add intermediate CA fullchain and custom CA client-certificate tests ([#183](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/183)) ([9e3114f](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3114f3bec22aa5b4de84b9ccacf049a40fb6e2))
+* feat(core): add createCursorPageSchema and iterateCursorPages for v2.2.0 ([#201](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/201)) ([9e313d2](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e313d288851d9b38a330c9bb7b4cd69f1d953ae))
+* Add offset-to-cursor pagination migration examples for v2.2.0 ([#203](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/203)) ([9e314c7](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e314c74434255cba0d1e6da4233917be62661d0))
+* Add cursor pagination and replay-window test cases for events v2.2.0 ([#206](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/206)) ([9e31e4a](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e4acef94bc6387158028bbc52429c7246fdd))
+* Add streaming dead-letter webhook replay helper in packages/events (v2.2.1) ([#224](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/224)) ([9e31583](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31583b01dcd90914eac2687a1787d4e6684c41))
+
+### Bug Fixes
+
+* Stabilize SSE loopback test harness with explicit frame flush barrier ([#214](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/214)) ([9e31842](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3184243839ee0fc5824d61be6fd5a17e3c0523))
+* Drain TLS sockets cleanly in partner-mtls loopback tests ([#221](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/221)) ([9e31ef9](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31ef98034daac5dc53644255b24e9bb3553b40))
+
+### Maintenance & Testing
+
+* Document storage-agnostic settlement batch webhook deduplication and retention ([#189](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/189)) ([9e31088](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31088035b0af171b9cdf11b6e01386b28d4b57))
+* Document EDI-856 carrier routing, N1 GLN parties, and MAN*GM/MAN*CP SSCC qualifiers ([#193](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/193)) ([9e31e5d](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e5dbcb1301229933794f94e509b58924aba3))
+
+### Dependencies
+
+* build(deps): bump fastify from 5.3.2 to 5.3.3 ([#184](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/184)) ([9e31b91](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31b910b2d9bc70bb9342728abd90d64b23d1db))
+* build(deps): bump undici from 7.3.0 to 7.3.1 ([#190](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/190)) ([9e31b5b](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31b5bd2c52a1e557046903c053c3e7c3f145d6))
+* build(deps): bump zod from 3.24.3 to 3.24.4 ([#194](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/194)) ([9e31092](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3109205ee71b579f82af455128d80403324004))
+* build(deps-dev): bump vitest from 2.1.9 to 2.1.10 ([#198](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/198)) ([9e318c0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e318c0ba379dd5d84b16362f3b892baacf9210a))
+* ci(deps): bump actions/setup-node from 4.2.1 to 4.2.2 ([#205](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/205)) ([9e31528](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31528e9d2f7045054884edb03d39b904906554))
+* build(deps): bump ioredis from 5.5.1 to 5.5.2 ([#211](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/211)) ([9e31a1b](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31a1b2fd3852396e90996d1bf6b784bab44122))
+* build(deps): bump pino from 9.6.2 to 9.6.3 ([#215](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/215)) ([9e31146](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e311466ead6c52650fdeae753dba7326a7f6bcc))
+* build(deps-dev): bump tsup from 8.3.8 to 8.3.9 ([#223](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/223)) ([9e31bea](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31beaec8fea4d447e3b89eaa5965dbf78a895d))
+
 ## [2.1.3](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.1.1...v2.1.3) (2025-03-26)
 
 ### Features
