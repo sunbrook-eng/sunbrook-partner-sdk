@@ -1,3 +1,5 @@
+const SUNBROOK_ERROR_BRAND = Symbol.for("@sunbrook/core/SunbrookError");
+
 const REDACTED_HEADER_NAMES = new Set([
   "authorization",
   "proxy-authorization",
@@ -7,6 +9,16 @@ const REDACTED_HEADER_NAMES = new Set([
   "set-cookie",
 ]);
 
+export type KnownSunbrookErrorCode =
+  | "SDK_HTTP_TIMEOUT"
+  | "SDK_RATE_LIMITED"
+  | "SDK_VALIDATION_ERROR"
+  | "SDK_NETWORK_ERROR"
+  | "SDK_PAGINATION_STALLED"
+  | "SDK_ABORTED";
+
+export type SunbrookErrorCode = KnownSunbrookErrorCode | `HTTP_${number}`;
+
 export function redactHeaders(headers?: Record<string, string>): Record<string, string> | undefined {
   if (!headers) {
     return undefined;
@@ -14,20 +26,22 @@ export function redactHeaders(headers?: Record<string, string>): Record<string, 
   const out: Record<string, string> = {};
   for (const [key, value] of Object.entries(headers)) {
     const lower = key.toLowerCase();
-    out[key] = REDACTED_HEADER_NAMES.has(lower) || lower.endsWith("-token") ? "[REDACTED]" : value;
+    const sensitive = REDACTED_HEADER_NAMES.has(lower) || lower.endsWith("-token") || lower.endsWith("-secret");
+    out[key] = sensitive ? "[REDACTED]" : value;
   }
   return out;
 }
 
 export interface SunbrookErrorOptions {
-  readonly code: string;
+  readonly code: SunbrookErrorCode;
   readonly retryable?: boolean;
   readonly requestId?: string;
   readonly cause?: unknown;
 }
 
 export class SunbrookError extends Error {
-  readonly code: string;
+  readonly [SUNBROOK_ERROR_BRAND] = true;
+  readonly code: SunbrookErrorCode;
   readonly retryable: boolean;
   readonly requestId?: string;
 
@@ -51,8 +65,19 @@ export class SunbrookError extends Error {
   }
 }
 
+export function isSunbrookError(value: unknown): value is SunbrookError {
+  return (
+    value instanceof SunbrookError ||
+    (typeof value === "object" && value !== null && (value as Record<PropertyKey, unknown>)[SUNBROOK_ERROR_BRAND] === true)
+  );
+}
+
+export function isRetryableError(value: unknown): boolean {
+  return isSunbrookError(value) && value.retryable;
+}
+
 export interface SunbrookHttpErrorOptions extends Omit<SunbrookErrorOptions, "code"> {
-  readonly code?: string;
+  readonly code?: SunbrookErrorCode;
   readonly statusCode: number;
   readonly method: string;
   readonly url: string;
@@ -67,7 +92,7 @@ export class SunbrookHttpError extends SunbrookError {
 
   constructor(message: string, options: SunbrookHttpErrorOptions) {
     super(message, {
-      code: options.code ?? `HTTP_${options.statusCode}`,
+      code: options.code ?? (`HTTP_${options.statusCode}` as const),
       retryable: options.retryable ?? (options.statusCode === 429 || options.statusCode >= 500),
       requestId: options.requestId,
       cause: options.cause,

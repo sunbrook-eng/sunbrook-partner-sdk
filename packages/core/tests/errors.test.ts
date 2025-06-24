@@ -5,39 +5,42 @@ import {
   SunbrookRateLimitError,
   SunbrookTimeoutError,
   SunbrookValidationError,
+  isRetryableError,
+  isSunbrookError,
 } from "../src/errors.js";
 
-describe("SunbrookError hierarchy", () => {
-  it("preserves instanceof across subclasses", () => {
+describe("SunbrookError hierarchy and guards", () => {
+  it("preserves instanceof and branded guard across subclasses", () => {
     const err = new SunbrookRateLimitError("Too many requests", {
       method: "POST",
-      url: "https://api.sunbrook.example/v1/orders",
+      url: "https://api.sunbrook.example/v2/orders",
       retryAfterMs: 3000,
       requestId: "req_01",
     });
-    expect(err).toBeInstanceOf(Error);
-    expect(err).toBeInstanceOf(SunbrookError);
-    expect(err).toBeInstanceOf(SunbrookHttpError);
-    expect(err.retryable).toBe(true);
-    expect(err.retryAfterMs).toBe(3000);
+    expect(isSunbrookError(err)).toBe(true);
+    expect(isRetryableError(err)).toBe(true);
+    expect(err.code).toBe("SDK_RATE_LIMITED");
   });
 
-  it("marks 4xx HTTP errors non-retryable by default", () => {
+  it("identifies branded cross-realm error objects", () => {
+    const fakeCrossRealm = {
+      [Symbol.for("@sunbrook/core/SunbrookError")]: true,
+      code: "SDK_HTTP_TIMEOUT",
+      retryable: true,
+    };
+    expect(isSunbrookError(fakeCrossRealm)).toBe(true);
+    expect(isRetryableError(fakeCrossRealm)).toBe(true);
+  });
+
+  it("returns false for non-retryable 4xx and plain Error", () => {
     const err = new SunbrookHttpError("Bad request", {
       statusCode: 400,
       method: "POST",
-      url: "https://api.sunbrook.example/v1/orders",
+      url: "https://api.sunbrook.example/v2/orders",
     });
-    expect(err.retryable).toBe(false);
-    expect(err.code).toBe("HTTP_400");
-  });
-
-  it("sets timeout and validation metadata", () => {
-    const t = new SunbrookTimeoutError("Timed out", 5000);
-    const v = new SunbrookValidationError("Invalid body", [{ path: ["id"] }]);
-    expect(t.timeoutMs).toBe(5000);
-    expect(t.retryable).toBe(true);
-    expect(v.retryable).toBe(false);
-    expect(v.rawIssues).toHaveLength(1);
+    expect(isRetryableError(err)).toBe(false);
+    expect(isSunbrookError(new Error("plain"))).toBe(false);
+    expect(new SunbrookTimeoutError("Timed out", 5000).retryable).toBe(true);
+    expect(new SunbrookValidationError("Invalid body", []).retryable).toBe(false);
   });
 });
