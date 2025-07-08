@@ -62,5 +62,9 @@ export async function replayDeadLetters(options: ReplayDeadLettersOptions): Prom
     cursor = page.nextCursor;
   }
 
+  if (sinceCheckpoint > 0 && lastCursor !== undefined) {
+    await options.onCheckpoint?.(lastCursor);
+  }
+
   return { deliveredCount, failedCount, lastCursor };
 }
