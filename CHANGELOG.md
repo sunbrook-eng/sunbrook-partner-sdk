@@ -2,6 +2,28 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.2.2](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.2.1...v2.2.2) (2025-07-29)
+
+### Features
+
+* Export SunbrookErrorCode union and isSunbrookError/isRetryableError type guards ([#230](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/230)) ([9e319b3](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e319b39a8aad6447efda22164af29ae011f092c))
+* Add DLQ checkpoint retention TTL and failed-batch replay tests ([#249](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/249)) ([9e312fa](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e312faae6cf9ddb89e934b291756a9d50130f47))
+
+### Bug Fixes
+
+* Flush trailing partial batch checkpoint in replayDeadLetters() ([#238](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/238)) ([9e31011](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31011b76dd1772d1a32e0f424d36c2f6c07def))
+* Parse HTTP-date Retry-After headers with clock-skew diff and jitter ([#248](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/248)) ([9e31e91](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e9116777e73776d9733515dacfabddfd7a32))
+
+### Maintenance & Testing
+
+* Add webhook diagnostic guides, event replay retention docs, and cross-package SDK retry reference ([#241](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/241)) ([9e31590](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31590eb6c652bc6a1155ed4a982320d12b5c67))
+
+### Dependencies
+
+* build(deps-dev): bump typescript from 5.7.5 to 5.7.6 ([#231](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/231)) ([9e31de9](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31de928fda72b1bb9aeca53a56df5da79c7148))
+* ci(deps): bump actions/checkout from 4.2.4 to 4.2.5 ([#234](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/234)) ([9e31860](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31860990be866d4b07c07a8c72db9fe94b02a1))
+* build(deps): bump yaml from 2.7.2 to 2.7.3 ([#244](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/244)) ([9e31e2f](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e2f7bb36bb4b20e2c2bd00424c623d3375d4))
+
 ## [2.2.1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.1.3...v2.2.1) (2025-06-18)
 
 ### Features
