@@ -1,29 +1,31 @@
-import { z, type ZodRawShape, type ZodType } from "zod";
+import { z, type ZodObject, type ZodOptional, type ZodRawShape, type ZodString, type ZodType } from "zod";
 import { SunbrookValidationError } from "./errors.js";
 
-export const isoTimestampSchema = z.string().datetime({ offset: true });
+export const isoTimestampSchema: ZodString = z.string().datetime({ offset: true });
 
-export const nonEmptyIdSchema = z.string().trim().min(1).max(128);
+export const nonEmptyIdSchema: ZodString = z.string().trim().min(1).max(128);
 
-export const opaqueCursorSchema = z
+export const opaqueCursorSchema: ZodString = z
   .string()
   .min(1)
   .max(512)
   .regex(/^\S+$/, "Cursor must not contain whitespace");
 
-export const apiErrorPayloadSchema = z
-  .object({
-    error: z
-      .object({
-        code: z.string().min(1),
-        message: z.string(),
-        requestId: z.string().optional(),
-      })
-      .strict(),
-  })
-  .strict();
+export type ApiErrorInnerShape = {
+  code: ZodString;
+  message: ZodString;
+  requestId: ZodOptional<ZodString>;
+};
 
-export function strictRecordSchema<T extends ZodRawShape>(shape: T) {
+export const apiErrorPayloadSchema: ZodObject<{ error: ZodObject<ApiErrorInnerShape> }> = z.object({
+  error: z.object({
+    code: z.string().min(1),
+    message: z.string(),
+    requestId: z.string().optional(),
+  }),
+});
+
+export function strictRecordSchema<T extends ZodRawShape>(shape: T): ZodObject<T, "strict"> {
   return z.object(shape).strict();
 }
 

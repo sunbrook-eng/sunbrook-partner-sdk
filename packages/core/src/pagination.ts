@@ -1,4 +1,4 @@
-import { z, type ZodType } from "zod";
+import { z, type ZodArray, type ZodBoolean, type ZodNullable, type ZodObject, type ZodString, type ZodType, type ZodTypeAny } from "zod";
 import { SunbrookError } from "./errors.js";
 import { opaqueCursorSchema } from "./schemas.js";
 
@@ -14,7 +14,13 @@ export interface PaginateOptions {
   readonly signal?: AbortSignal;
 }
 
-export function createCursorPageSchema<T extends ZodType>(itemSchema: T) {
+export type CursorPageSchema<T extends ZodTypeAny> = ZodObject<{
+  items: ZodArray<T>;
+  nextCursor: ZodNullable<ZodString>;
+  hasMore: ZodBoolean;
+}>;
+
+export function createCursorPageSchema<T extends ZodTypeAny>(itemSchema: T): CursorPageSchema<T> {
   return z.object({
     items: z.array(itemSchema),
     nextCursor: opaqueCursorSchema.nullable(),
@@ -59,3 +65,5 @@ export async function* iterateCursorItems<T>(
     }
   }
 }
+
+export type ZodSchemaOf<T> = ZodType<T>;
