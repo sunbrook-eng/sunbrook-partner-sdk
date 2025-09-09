@@ -5,6 +5,7 @@ export const WORKSPACE_PACKAGES = [
   { name: "@sunbrook/core", dir: "packages/core" },
   { name: "@sunbrook/webhooks", dir: "packages/webhooks" },
   { name: "@sunbrook/events", dir: "packages/events" },
+  { name: "@sunbrook/partner-mtls", dir: "packages/partner-mtls" },
   { name: "@sunbrook/edi-kit", dir: "packages/edi-kit" },
 ];
 

@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { resolvePackageEntries } from "./workspacePackages.mjs";
+import { verifyIsolatedDeclarations } from "./verifyIsolatedDecl.mjs";
 
 export function parseCliArgs(argv) {
   const update = argv.includes("--update");
@@ -14,6 +15,15 @@ export function runExtractorForPackage(entry, { update, rootDir }) {
   if (!existsSync(entry.configPath)) {
     throw new Error(`Missing api-extractor.json for ${entry.name} at ${entry.configPath}`);
   }
+  const preflight = verifyIsolatedDeclarations(entry, rootDir);
+  if (!preflight.ok) {
+    return {
+      name: entry.name,
+      status: 1,
+      stdout: "",
+      stderr: `isolatedDeclarations check failed:\n${preflight.output}`,
+    };
+  }
   const args = ["exec", "api-extractor", "run", "--config", entry.configPath];
   if (update) {
     args.push("--local");
@@ -23,11 +33,14 @@ export function runExtractorForPackage(entry, { update, rootDir }) {
     encoding: "utf8",
     stdio: "pipe",
   });
+  const stdout = res.stdout ?? "";
+  const stderr = res.stderr ?? "";
+  const hasForgottenExport = /(ae-forgotten-export)/.test(`${stdout}\n${stderr}`);
   return {
     name: entry.name,
-    status: res.status ?? 1,
-    stdout: res.stdout ?? "",
-    stderr: res.stderr ?? "",
+    status: hasForgottenExport ? 1 : (res.status ?? 1),
+    stdout,
+    stderr: hasForgottenExport ? `${stderr}\nBlocked by ae-forgotten-export warning`.trim() : stderr,
   };
 }
 
