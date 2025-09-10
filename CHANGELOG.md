@@ -2,6 +2,31 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.2.4](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.2.2...v2.2.4) (2025-09-10)
+
+### Features
+
+* Add graceful client-cert reloader and agent drain in partner-mtls ([#256](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/256)) ([9e31bce](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31bce8a7b190383ee20e4d47117b810a9902d8))
+* Add deterministic Retry-After HTTP-date and retry-jitter matrix tests ([#263](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/263)) ([9e318e5](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e318e591a140fb90cefae851c43e8017a310ce5))
+* Debounce Kubernetes Secret symlink swaps in ReloadableMtlsAgent watcher ([#269](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/269)) ([9e31fa4](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31fa49bf04c3bf16a2285b1c738a5731443d44))
+* Add ReloadableMtlsAgent leaf-renewal tests and Kubernetes symlink guide ([#271](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/271)) ([9e31a2b](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31a2bd277014d2409e2af66692ef0cfac1a758))
+* Add proxy clock-skew and capped-backoff edge cases to webhook retry tests ([#274](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/274)) ([9e31700](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317005e4bc83d984a9355edc0c4fd30206b823))
+* Add explicit return types across packages/edi-kit for TS 5.6 isolatedDeclarations ([#276](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/276)) ([9e31a3c](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31a3c1b8d7398b8af5c49c9541f440525920d0))
+* Add explicit return types in partner-mtls for TS 5.6 isolatedDeclarations ([#277](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/277)) ([9e31d0e](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31d0eaa60899734ab7a0e0f95d2a1453881a53))
+* Add explicit return and schema annotations in packages/core for TS 5.6 isolatedDeclarations ([#278](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/278)) ([9e31def](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31def9a2ff32d6a739ed27660886809bcabe79))
+* Enforce TS 5.6 isolatedDeclarations preflight in API Extractor CLI ([#279](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/279)) ([9e31c66](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c665b12cf66b57f198568975504e15ec3e3e))
+
+### Maintenance & Testing
+
+* Document Retry-After HTTP-date proxy handling in core backoff guide ([#257](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/257)) ([9e31b9c](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31b9cb7117e315a09ee7bdf78b15aba420de04))
+
+### Dependencies
+
+* build(deps-dev): bump eslint from 9.19.2 to 9.19.3 ([#251](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/251)) ([9e31c80](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c80397364905a8e2a7fcf2eeca74bba207b1))
+* build(deps): bump jose from 5.9.8 to 5.9.9 ([#258](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/258)) ([9e317cc](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317cc9744fb4e5cbae9fcc5596d94d991c9890))
+* build(deps): bump pg from 8.13.5 to 8.13.6 ([#264](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/264)) ([9e31057](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3105739c05a5c5ebd5ee77726b7dca97e2f202))
+* build(deps): bump fastify from 5.3.3 to 5.3.4 ([#272](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/272)) ([9e31b84](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31b848451963d19f8fdfc702bc1ef2641100ba))
+
 ## [2.2.2](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.2.1...v2.2.2) (2025-07-29)
 
 ### Features
