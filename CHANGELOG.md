@@ -2,6 +2,28 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.3.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.2.4...v2.3.0) (2025-10-22)
+
+### Features
+
+* Add StreamSlotGuard helper in packages/events for concurrent SSE cap and burst RPM ([#298](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/298)) ([9e314ae](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e314ae1057a09785ab7b349eca29ea6fcc626e5))
+* Implement X12 810 invoice line-item parser (BIG, IT1, TDS, TXI, ITD, ISS) for v2.3.0 ([#300](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/300)) ([9e317e0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317e05830a33a5f570edd6ea78b0e20f2e6a1e))
+
+### Bug Fixes
+
+* Fix X12 splitter property test seed and distinct delimiters ([#290](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/290)) ([9e31b75](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31b75c0b7cd133c63e97981df0a805d556675a))
+
+### Maintenance & Testing
+
+* Document isolatedDeclarations TSDoc tag conventions in docs contributing guide ([#286](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/286)) ([9e31f6f](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31f6febccc13264d49e938952f2aa4289e44a6))
+
+### Dependencies
+
+* build(deps): bump undici from 7.3.1 to 7.3.2 ([#281](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/281)) ([9e31bce](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31bce15253baebdb10eb26c95c3e54ad33e91e))
+* build(deps): bump zod from 3.24.4 to 3.24.5 ([#284](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/284)) ([9e31a78](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31a780cba9a6d7446acbe0eb1fca0ac30fd832))
+* build(deps-dev): bump vitest from 2.1.10 to 2.1.11 ([#291](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/291)) ([9e31417](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3141735794701c9f7af3022daa06bc4dd603b2))
+* ci(deps): bump actions/setup-node from 4.2.2 to 4.2.3 ([#297](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/297)) ([9e31560](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31560fbf850844fe74491c225d47ac181f9a4b))
+
 ## [2.2.4](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.2.2...v2.2.4) (2025-09-10)
 
 ### Features
