@@ -1,3 +1,4 @@
+// Backport for release/2.3 maintenance line (see v2.3.x)
 import { SunbrookError, SunbrookRateLimitError } from "./errors.js";
 
 export interface BackoffOptions {
@@ -8,8 +9,9 @@ export interface BackoffOptions {
 
 export interface RetryOptions extends BackoffOptions {
   readonly maxRetries?: number;
+  readonly signal?: AbortSignal;
   readonly shouldRetry?: (error: unknown, attempt: number) => boolean;
-  readonly sleep?: (ms: number) => Promise<void>;
+  readonly sleep?: (ms: number, signal?: AbortSignal) => Promise<void>;
 }
 
 export function computeDecorrelatedDelay(previousDelayMs: number, options: BackoffOptions = {}): number {
@@ -22,9 +24,28 @@ export function computeDecorrelatedDelay(previousDelayMs: number, options: Backo
   return Math.round(baseDelayMs + rand() * span);
 }
 
-export function sleepWithBackoff(delayMs: number): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, Math.max(0, delayMs));
+function toAbortError(signal: AbortSignal): unknown {
+  return signal.reason ?? new DOMException("Backoff sleep aborted", "AbortError");
+}
+
+export function sleepWithBackoff(delayMs: number, signal?: AbortSignal): Promise<void> {
+  if (signal?.aborted) {
+    return Promise.reject(toAbortError(signal));
+  }
+  return new Promise<void>((resolve, reject) => {
+    if (!signal) {
+      setTimeout(resolve, Math.max(0, delayMs));
+      return;
+    }
+    const onAbort = (): void => {
+      clearTimeout(timer);
+      reject(toAbortError(signal));
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, Math.max(0, delayMs));
+    signal.addEventListener("abort", onAbort, { once: true });
   });
 }
 
@@ -44,10 +65,11 @@ export async function withRetry<T>(fn: (attempt: number) => Promise<T>, options:
 
   let prevDelay = baseDelayMs;
   for (let attempt = 0; ; attempt += 1) {
+    options.signal?.throwIfAborted();
     try {
       return await fn(attempt);
     } catch (err) {
-      if (attempt >= maxRetries || !shouldRetry(err, attempt)) {
+      if (options.signal?.aborted || attempt >= maxRetries || !shouldRetry(err, attempt)) {
         throw err;
       }
       let delayMs = computeDecorrelatedDelay(prevDelay, { baseDelayMs, maxDelayMs, random: options.random });
@@ -55,7 +77,7 @@ export async function withRetry<T>(fn: (attempt: number) => Promise<T>, options:
         delayMs = Math.min(maxDelayMs, Math.max(delayMs, err.retryAfterMs));
       }
       prevDelay = delayMs;
-      await sleep(delayMs);
+      await sleep(delayMs, options.signal);
     }
   }
 }
