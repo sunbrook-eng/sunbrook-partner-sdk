@@ -1,0 +1,21 @@
+{
+  "name": "@sunbrook-examples/hmac-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference Node.js and Edge HMAC-SHA512 and HMAC-SHA256 webhook signature verifier example",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sunbrook/webhooks": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
