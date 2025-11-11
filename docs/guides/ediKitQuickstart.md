@@ -24,3 +24,13 @@ See `examples/snippets/parseAsnSnippet.ts` for a complete runnable script.
 - Keep the `ISA` segment padded to 106 characters; stripping trailing whitespace from `ISA06` or `ISA08` shifts the separator index.
 - Normalize line breaks after `~` only as segment padding (`\n`), never inside `PID` descriptions.
 - Expect `N1` party loops to omit `N3`/`N4` address lines on drop-ship orders when a GLN is present in `N104`.
+
+## Parsing X12 810 Invoices (`v2.3.0+`)
+
+Use `parseInvoice810(rawEdi)` to extract `BIG` headers, `IT1` line items, `TXI` tax entries, and `TDS` implied-decimal totals.
+
+- `TDS01` is parsed as exact integer minor units (`totalCents`), preserving sign on credit memos without floating-point precision loss.
+- Validate 14-digit item identifiers (`IT1` / `LIN*UK`) with `isValidGtin14()` and `parseGtin14()` before persisting SKU mappings.
+- For `856` warehouse barcodes (`MAN02`), `extractPalletLotInfo()` extracts GS1-128 AI `01` (GTIN), AI `10` (batch/lot), and AI `17` (`YYMMDD` expiry).
+
+See `examples/snippets/invoice810Snippet.ts` for a runnable X12 `810` example.
