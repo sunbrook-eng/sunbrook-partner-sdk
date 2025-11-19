@@ -2,6 +2,31 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.3.1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.3.0...v2.3.1) (2025-11-19)
+
+### Features
+
+* Add HMAC-SHA512 and HMAC-SHA256 webhook verifier example app ([#312](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/312)) ([9e318bb](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e318bbc1bb54b1b51b18855eebc7973fb62d1ed))
+* Add GTIN-14 Mod-10 check-digit validator and GS1-128 AI 01 helper ([#313](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/313)) ([9e3127b](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3127b39f36e9e0cf908bd820ae298dcf7e668a))
+* Add client-certificate mTLS verification matrix and SAN/EKU test suite ([#314](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/314)) ([9e31be3](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31be3b33d2c8eb7e822b0f86ad9bae1fa00c0c))
+
+### Bug Fixes
+
+* Cancel backoff timer and detach AbortSignal listener cleanly in sleepWithBackoff() ([#307](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/307)) ([9e313da](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e313da4fb5586cde60fe6942a74aba18bc6915f))
+* Parse X12 810 TDS implied-decimal totals with exact integer minor-unit math ([#319](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/319)) ([9e3170d](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3170d53201c4146dcab73d2beee30456085025))
+* Guard HMAC-SHA512 digest byte length before crypto.timingSafeEqual and add negative webhook tests ([#327](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/327)) ([9e312bd](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e312bdcfe8a482b08939ae9ee9d57dcd1b77370))
+* Preserve target gateway TLS SNI servername through HTTP CONNECT egress proxies in partner-mtls ([#328](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/328)) ([9e31ebc](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31ebc73ac2a5e94035b0c4ac758921c9c5906a))
+
+### Maintenance & Testing
+
+* Add GTIN-14 check-digit and X12 810 invoice snippet to edi-kit guides ([#322](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/322)) ([9e3186c](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3186c928ce127da13a679bd0642099018a0e41))
+
+### Dependencies
+
+* build(deps): bump ioredis from 5.5.2 to 5.5.3 ([#303](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/303)) ([9e31313](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31313823384abf7d9a5f1927085c2185874fb3))
+* build(deps): bump pino from 9.6.3 to 9.6.4 ([#318](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/318)) ([9e31d6f](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31d6f53640cd96c11055e03bf5eaace3a26712))
+* build(deps-dev): bump tsup from 8.3.9 to 8.3.10 ([#329](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/329)) ([9e31a01](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31a01385cd59ef9cc4f7d77213d3759e8aa837))
+
 ## [2.3.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.2.4...v2.3.0) (2025-10-22)
 
 ### Features
