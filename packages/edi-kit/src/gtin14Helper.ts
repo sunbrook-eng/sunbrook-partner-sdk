@@ -5,12 +5,18 @@ export interface ParsedGtin14 {
   readonly checkDigit: string;
 }
 
+export interface ParseGtin14Options {
+  readonly padShortCodes?: boolean;
+}
+
 export class InvalidGtin14Error extends Error {
   constructor(message: string, readonly rawValue: string) {
     super(message);
     this.name = "InvalidGtin14Error";
   }
 }
+
+const ALLOWED_SHORT_LENGTHS = new Set([8, 12, 13, 14]);
 
 export function computeGtin14CheckDigit(prefix13: string): string {
   if (!/^\d{13}$/.test(prefix13)) {
@@ -25,31 +31,39 @@ export function computeGtin14CheckDigit(prefix13: string): string {
   return String((10 - (sum % 10)) % 10);
 }
 
-export function isValidGtin14(raw: string): boolean {
+function prepareDigits(raw: string, opts?: ParseGtin14Options): string | null {
   const cleaned = raw.trim().replace(/^\(01\)/, "");
-  if (!/^\d{14}$/.test(cleaned)) {
-    return false;
+  if (!/^\d+$/.test(cleaned)) return null;
+  if (cleaned.length === 14) return cleaned;
+  if (opts?.padShortCodes && ALLOWED_SHORT_LENGTHS.has(cleaned.length)) {
+    return cleaned.padStart(14, "0");
   }
-  return computeGtin14CheckDigit(cleaned.slice(0, 13)) === cleaned.charAt(13);
+  return null;
 }
 
-export function parseGtin14(raw: string): ParsedGtin14 {
-  const cleaned = raw.trim().replace(/^\(01\)/, "");
-  if (!/^\d{14}$/.test(cleaned)) {
-    throw new InvalidGtin14Error(`Expected 14-digit GTIN, received "${raw}"`, raw);
+export function isValidGtin14(raw: string, opts?: ParseGtin14Options): boolean {
+  const normalized = prepareDigits(raw, opts);
+  if (!normalized) return false;
+  return computeGtin14CheckDigit(normalized.slice(0, 13)) === normalized.charAt(13);
+}
+
+export function parseGtin14(raw: string, opts?: ParseGtin14Options): ParsedGtin14 {
+  const normalized = prepareDigits(raw, opts);
+  if (!normalized) {
+    throw new InvalidGtin14Error(`Expected valid GTIN digits, received "${raw}"`, raw);
   }
-  const expected = computeGtin14CheckDigit(cleaned.slice(0, 13));
-  const actual = cleaned.charAt(13);
+  const expected = computeGtin14CheckDigit(normalized.slice(0, 13));
+  const actual = normalized.charAt(13);
   if (expected !== actual) {
     throw new InvalidGtin14Error(
-      `Invalid GTIN-14 check digit for "${cleaned}": expected ${expected}, got ${actual}`,
+      `Invalid GTIN-14 check digit for "${normalized}": expected ${expected}, got ${actual}`,
       raw,
     );
   }
   return {
-    gtin14: cleaned,
-    packagingIndicator: cleaned.charAt(0),
-    itemReference: cleaned.slice(1, 13),
+    gtin14: normalized,
+    packagingIndicator: normalized.charAt(0),
+    itemReference: normalized.slice(1, 13),
     checkDigit: actual,
   };
 }
