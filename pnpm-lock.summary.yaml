@@ -3,7 +3,7 @@ pino==9.6.4
 tsup==8.3.10
 typescript==5.7.7
 actions/checkout==4.2.6
-yaml==2.7.3
+yaml==2.7.4
 eslint==9.19.3
 jose==5.9.9
 pg==8.13.6
