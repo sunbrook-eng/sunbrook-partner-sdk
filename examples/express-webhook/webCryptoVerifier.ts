@@ -15,7 +15,7 @@ export function parseMultiSigHeader(header: string): { timestamp: number; digest
   for (const part of header.split(",")) {
     const [k, v] = part.trim().split("=");
     if (k === "t" && v && /^\d+$/.test(v)) timestamp = Number(v);
-    if (k === "v1" && v) {
+    if (k === "v1" && v && digests.length < 8) {
       const bytes = hexToBytes(v);
       if (bytes) digests.push(bytes);
     }
