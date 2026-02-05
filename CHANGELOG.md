@@ -2,6 +2,42 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.4.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.3.1...v2.4.0) (2026-02-05)
+
+### Features
+
+* Add status-code retention diagnostics and failed-delivery summary tests ([#333](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/333)) ([9e31ed9](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31ed91c425b378720f87075142c3644f5a3ea8))
+* Add HTTP CONNECT proxy SNI and URL redaction tests for partner-mtls ([#336](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/336)) ([9e317e1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317e184d3ff79e3b1947f072d9e646afb09dc0))
+* Add padShortCodes option for GTIN-8, UPC-A, and EAN-13 in parseGtin14() ([#337](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/337)) ([9e315a2](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e315a28ca48518a0a039f74affccd3a3df5bd47))
+* Add WebCrypto SubtleCrypto HMAC-SHA256 verification adapter for Cloudflare Workers and Edge runtimes ([#349](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/349)) ([9e313df](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e313df8fa73285522df551ab186a0ee71c04a34))
+* Add SubtleCrypto HMAC-SHA512 webhook verifier and Edge runtime tests ([#358](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/358)) ([9e311bd](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e311bd82abe19b0ee7f737b84da1d216db5c4de))
+* feat(core): add AsyncBatchResult and batched async iterable helper for v2.4.0 ([#378](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/378)) ([9e31d5c](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31d5c8fd410e56e425c4c97db858b5b88bf1aa))
+* Add dual-secret HMAC-SHA512/SHA256 webhook middleware, header canonicalizer, and key-rollover tests ([#379](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/379)) ([9e319dc](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e319dce6d1b93b46b23a2818777f06d1217ce83))
+* Add EventBatcher streaming iterator in events (v2.4.0) ([#380](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/380)) ([9e310e5](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e310e53ac7775bb2c1398db1e4ee0bf07775a36))
+
+### Bug Fixes
+
+* Isolate undici MockAgent per test file in packages/core ([#335](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/335)) ([9e31b82](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31b82eab24144a5f082f081fc7b6bae25237d9))
+* Bound test buffer allocation in webhook retention stress suite ([#357](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/357)) ([9e313a6](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e313a6fc68b111084394a33d7b2b913caeffaf5))
+* Run Edge WebCrypto CI smoke check in isolated node:vm context ([#359](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/359)) ([9e310df](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e310df3a92bce3e4bf7b633e106575d82885159))
+* Slice Uint8Array views with non-zero byteOffset in WebCrypto verifier ([#371](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/371)) ([9e31c2b](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c2b2f4bffc75508b396097277d5dd1236b45))
+* Slice non-zero byteOffset Uint8Array in WebCrypto HMAC-SHA512 ([#382](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/382)) ([9e3128e](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3128e2c6b941f157e2afdb04c14c7b8b8b5c89))
+
+### Maintenance & Testing
+
+* Add Cloudflare Workers WebCrypto webhook verification snippet and Edge guide (v2.3.2) ([#356](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/356)) ([9e315b6](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e315b63185ec3ab3b393d57f4b008afff89a07c))
+* Add settlement webhook replay tests and partner reconciliation reference ([#374](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/374)) ([9e31174](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3117456814624c122c9101f72a561fa411751d))
+
+### Dependencies
+
+* build(deps-dev): bump typescript from 5.7.6 to 5.7.7 ([#341](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/341)) ([9e310b6](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e310b6c62912279a748dded52d8cee69105cac9))
+* ci(deps): bump actions/checkout from 4.2.5 to 4.2.6 ([#351](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/351)) ([9e31d27](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31d276a6c43fb4deb8b14d0bebde4c8611499b))
+* build(deps): bump yaml from 2.7.3 to 2.7.4 ([#360](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/360)) ([9e31d43](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31d43fffed6fbb8b1abce13cad73cb8f73ffc2))
+* build(deps-dev): bump eslint from 9.19.3 to 9.19.4 ([#361](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/361)) ([9e312cd](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e312cd17df0caf7e76efe42e2dd233d59d6c004))
+* build(deps): bump jose from 5.9.9 to 5.9.10 ([#364](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/364)) ([9e31a3e](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31a3e03f0cbc64bd94d3e03acb8475c787c428))
+* build(deps): bump pg from 8.13.6 to 8.13.7 ([#375](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/375)) ([9e31d7d](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31d7dd847f68b726ca598581c9cd56b53fffab))
+* build(deps): bump fastify from 5.3.4 to 5.3.5 ([#381](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/381)) ([9e31c08](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c08e673b0375a92282558f479459fd99ae67))
+
 ## [2.3.1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.3.0...v2.3.1) (2025-11-19)
 
 ### Features
