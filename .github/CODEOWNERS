@@ -1,1 +1,3 @@
 * @sunbrook-eng/commerce-backend
+packages/webhooks/RATE_LIMITS.md @sunbrook-eng/webhook-policy-owners
+packages/events/RATE_LIMITS.md @sunbrook-eng/webhook-policy-owners
