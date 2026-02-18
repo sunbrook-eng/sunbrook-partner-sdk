@@ -18,49 +18,81 @@ export async function* batchEvents<T>(
   }
 
   const iterator = source[Symbol.asyncIterator]();
+  const signal = options.signal;
   let buffer: T[] = [];
   let pendingNext: Promise<IteratorResult<T>> | null = null;
 
-  while (!options.signal?.aborted) {
-    if (!pendingNext) {
-      pendingNext = iterator.next();
-    }
-    if (buffer.length === 0) {
-      const result = await pendingNext;
-      pendingNext = null;
-      if (result.done) break;
-      buffer.push(result.value);
-      if (buffer.length >= maxBatchSize) {
-        yield buffer;
-        buffer = [];
+  try {
+    while (!signal?.aborted) {
+      if (!pendingNext) {
+        pendingNext = iterator.next();
       }
-      continue;
-    }
+      if (buffer.length === 0) {
+        let onAbort: (() => void) | undefined;
+        const abortPromise = signal
+          ? new Promise<"abort">((resolve) => {
+              onAbort = () => resolve("abort");
+              signal.addEventListener("abort", onAbort, { once: true });
+            })
+          : null;
+        try {
+          const race = abortPromise
+            ? await Promise.race([
+                pendingNext.then((res) => ({ kind: "item" as const, res })),
+                abortPromise.then(() => ({ kind: "abort" as const })),
+              ])
+            : { kind: "item" as const, res: await pendingNext };
+          if (race.kind === "abort") break;
+          pendingNext = null;
+          if (race.res.done) break;
+          buffer.push(race.res.value);
+          if (buffer.length >= maxBatchSize) {
+            yield buffer;
+            buffer = [];
+          }
+        } finally {
+          if (signal && onAbort) signal.removeEventListener("abort", onAbort);
+        }
+        continue;
+      }
 
-    const timerPromise = new Promise<"flush">((resolve) => {
-      setTimeout(() => resolve("flush"), flushIntervalMs);
-    });
-    const race = await Promise.race([
-      pendingNext.then((res) => ({ kind: "item" as const, res })),
-      timerPromise.then(() => ({ kind: "flush" as const })),
-    ]);
-    if (race.kind === "flush") {
-      if (buffer.length > 0) {
-        yield buffer;
-        buffer = [];
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      let onAbort: (() => void) | undefined;
+      const waitPromise = new Promise<"flush" | "abort">((resolve) => {
+        timer = setTimeout(() => resolve("flush"), flushIntervalMs);
+        if (signal) {
+          onAbort = () => resolve("abort");
+          signal.addEventListener("abort", onAbort, { once: true });
+        }
+      });
+      try {
+        const race = await Promise.race([
+          pendingNext.then((res) => ({ kind: "item" as const, res })),
+          waitPromise.then((kind) => ({ kind })),
+        ]);
+        if (race.kind === "abort") break;
+        if (race.kind === "flush") {
+          if (buffer.length > 0) {
+            yield buffer;
+            buffer = [];
+          }
+          continue;
+        }
+        pendingNext = null;
+        if (race.res.done) break;
+        buffer.push(race.res.value);
+        if (buffer.length >= maxBatchSize) {
+          yield buffer;
+          buffer = [];
+        }
+      } finally {
+        if (timer !== undefined) clearTimeout(timer);
+        if (signal && onAbort) signal.removeEventListener("abort", onAbort);
       }
-      continue;
     }
-    pendingNext = null;
-    if (race.res.done) break;
-    buffer.push(race.res.value);
-    if (buffer.length >= maxBatchSize) {
+  } finally {
+    if (buffer.length > 0) {
       yield buffer;
-      buffer = [];
     }
-  }
-
-  if (buffer.length > 0) {
-    yield buffer;
   }
 }
