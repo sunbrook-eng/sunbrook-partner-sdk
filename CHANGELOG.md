@@ -2,6 +2,23 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.4.1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.4.0...v2.4.1) (2026-02-28)
+
+### Features
+
+* Add EventBatcher flush-window and 1 MB batch-cap tests ([#399](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/399)) ([9e317be](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317bef5ad20897f52cadbad4ff5e597c76b0f7))
+
+### Bug Fixes
+
+* Clear flush timer and wake immediately on AbortSignal in EventBatcher ([#394](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/394)) ([9e3166b](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3166ba8c75cad0cbae11903a90e7931ac79094))
+* Rewrite EDIFACT release-character scanner as single-pass state machine ([#395](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/395)) ([9e31c44](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c44674798b40648473f5aa5474455bd25adc))
+* Propagate ISA16 sub-element separator through X12 856 composite parser ([#404](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/404)) ([9e311fe](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e311fe08fd167631141f3069173a9a99d024cc8))
+* Normalize .api.md output in scripts/api-extractor to stop drift noise ([#405](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/405)) ([9e31357](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e313578a8749c9e04f9e10c0e9c90c0136a2908))
+
+### Dependencies
+
+* build(deps): bump undici from 7.3.2 to 7.3.3 ([#393](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/393)) ([9e317f4](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317f40dfa5bdbbd2293ebdf8d2ee52ad70c4d2))
+
 ## [2.4.0](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.3.1...v2.4.0) (2026-02-05)
 
 ### Features
