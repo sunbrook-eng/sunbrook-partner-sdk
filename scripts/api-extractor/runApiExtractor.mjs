@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { resolvePackageEntries } from "./workspacePackages.mjs";
 import { verifyIsolatedDeclarations } from "./verifyIsolatedDecl.mjs";
+import { normalizePackageApiReport } from "./normalizeApiReport.mjs";
 
 export function parseCliArgs(argv) {
   const update = argv.includes("--update");
@@ -35,6 +36,9 @@ export function runExtractorForPackage(entry, { update, rootDir }) {
   });
   const stdout = res.stdout ?? "";
   const stderr = res.stderr ?? "";
+  if (update && (res.status ?? 1) === 0) {
+    normalizePackageApiReport(entry, rootDir);
+  }
   const hasForgottenExport = /(ae-forgotten-export)/.test(`${stdout}\n${stderr}`);
   return {
     name: entry.name,
