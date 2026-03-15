@@ -19,6 +19,33 @@ export type KnownSunbrookErrorCode =
 
 export type SunbrookErrorCode = KnownSunbrookErrorCode | `HTTP_${number}`;
 
+export interface FieldValidationIssue {
+  readonly path: string;
+  readonly message: string;
+  readonly code: string;
+}
+
+export interface ZodLikeIssue {
+  readonly path: readonly (string | number)[];
+  readonly message: string;
+  readonly code: string;
+}
+
+export function formatValidationPath(segments: readonly (string | number)[]): string {
+  if (segments.length === 0) {
+    return "<root>";
+  }
+  let out = "";
+  for (const seg of segments) {
+    if (typeof seg === "number") {
+      out += `[${seg}]`;
+    } else {
+      out += out.length === 0 ? seg : `.${seg}`;
+    }
+  }
+  return out;
+}
+
 export function redactHeaders(headers?: Record<string, string>): Record<string, string> | undefined {
   if (!headers) {
     return undefined;
@@ -40,7 +67,7 @@ export interface SunbrookErrorOptions {
 }
 
 export class SunbrookError extends Error {
-  readonly [SUNBROOK_ERROR_BRAND] = true;
+  readonly [SUNBROOK_ERROR_BRAND]: true = true;
   readonly code: SunbrookErrorCode;
   readonly retryable: boolean;
   readonly requestId?: string;
@@ -137,9 +164,42 @@ export class SunbrookTimeoutError extends SunbrookError {
 
 export class SunbrookValidationError extends SunbrookError {
   readonly rawIssues: readonly unknown[];
+  readonly fieldIssues: readonly FieldValidationIssue[];
 
-  constructor(message: string, rawIssues: readonly unknown[], options?: { readonly requestId?: string; readonly cause?: unknown }) {
+  constructor(
+    message: string,
+    rawIssues: readonly unknown[],
+    options?: {
+      readonly requestId?: string;
+      readonly cause?: unknown;
+      readonly fieldIssues?: readonly FieldValidationIssue[];
+    },
+  ) {
     super(message, { code: "SDK_VALIDATION_ERROR", retryable: false, requestId: options?.requestId, cause: options?.cause });
     this.rawIssues = rawIssues;
+    this.fieldIssues = options?.fieldIssues ?? [];
+  }
+
+  static fromZodIssues(
+    issues: readonly ZodLikeIssue[],
+    options?: { readonly requestId?: string; readonly cause?: unknown },
+  ): SunbrookValidationError {
+    const fieldIssues: FieldValidationIssue[] = issues.map((iss) => ({
+      path: formatValidationPath(iss.path),
+      message: iss.message,
+      code: iss.code,
+    }));
+    const shown = fieldIssues.slice(0, 5).map((f) => `${f.path}: ${f.message}`);
+    const suffix = fieldIssues.length > 5 ? ` (+${fieldIssues.length - 5} more)` : "";
+    const summary = `Validation failed (${fieldIssues.length} issue${fieldIssues.length === 1 ? "" : "s"}): ${shown.join("; ")}${suffix}`;
+    const capped = summary.length > 500 ? `${summary.slice(0, 497)}...` : summary;
+    return new SunbrookValidationError(capped, issues, { ...options, fieldIssues });
+  }
+
+  override toJSON(): Record<string, unknown> {
+    return {
+      ...super.toJSON(),
+      fieldIssues: this.fieldIssues,
+    };
   }
 }
