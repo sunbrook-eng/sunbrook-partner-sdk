@@ -20,4 +20,21 @@ describe("SunbrookValidationError formatting", () => {
     expect(err.message).toContain("(+7 more)");
     expect(err.toJSON().fieldIssues).toHaveLength(12);
   });
+
+  it("unwraps invalid_union to the deepest failing branch", () => {
+    const err = SunbrookValidationError.fromZodIssues([
+      {
+        path: ["event"],
+        code: "invalid_union",
+        message: "Invalid input",
+        unionErrors: [
+          { issues: [{ path: ["event", "kind"], code: "invalid_literal", message: "Expected 'order'" }] },
+          { issues: [{ path: ["event", "payload", "lines", 2, "qty"], code: "too_small", message: "Must be >= 1" }] },
+        ],
+      },
+    ]);
+    expect(err.fieldIssues).toEqual([
+      { path: "event.payload.lines[2].qty", code: "too_small", message: "Must be >= 1" },
+    ]);
+  });
 });
