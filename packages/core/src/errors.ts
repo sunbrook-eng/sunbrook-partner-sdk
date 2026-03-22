@@ -29,6 +29,7 @@ export interface ZodLikeIssue {
   readonly path: readonly (string | number)[];
   readonly message: string;
   readonly code: string;
+  readonly unionErrors?: readonly { readonly issues: readonly ZodLikeIssue[] }[];
 }
 
 export function formatValidationPath(segments: readonly (string | number)[]): string {
@@ -42,6 +43,29 @@ export function formatValidationPath(segments: readonly (string | number)[]): st
     } else {
       out += out.length === 0 ? seg : `.${seg}`;
     }
+  }
+  return out;
+}
+
+function flattenZodIssues(issues: readonly ZodLikeIssue[], depth = 0): FieldValidationIssue[] {
+  const out: FieldValidationIssue[] = [];
+  for (const iss of issues) {
+    if (iss.code === "invalid_union" && iss.unionErrors && iss.unionErrors.length > 0 && depth < 3) {
+      const bestBranch = [...iss.unionErrors].sort((a, b) => {
+        const maxA = Math.max(0, ...a.issues.map((x) => x.path.length));
+        const maxB = Math.max(0, ...b.issues.map((x) => x.path.length));
+        return maxB - maxA;
+      })[0];
+      if (bestBranch && bestBranch.issues.length > 0) {
+        out.push(...flattenZodIssues(bestBranch.issues, depth + 1));
+        continue;
+      }
+    }
+    out.push({
+      path: formatValidationPath(iss.path),
+      message: iss.message,
+      code: iss.code,
+    });
   }
   return out;
 }
@@ -184,11 +208,7 @@ export class SunbrookValidationError extends SunbrookError {
     issues: readonly ZodLikeIssue[],
     options?: { readonly requestId?: string; readonly cause?: unknown },
   ): SunbrookValidationError {
-    const fieldIssues: FieldValidationIssue[] = issues.map((iss) => ({
-      path: formatValidationPath(iss.path),
-      message: iss.message,
-      code: iss.code,
-    }));
+    const fieldIssues = flattenZodIssues(issues);
     const shown = fieldIssues.slice(0, 5).map((f) => `${f.path}: ${f.message}`);
     const suffix = fieldIssues.length > 5 ? ` (+${fieldIssues.length - 5} more)` : "";
     const summary = `Validation failed (${fieldIssues.length} issue${fieldIssues.length === 1 ? "" : "s"}): ${shown.join("; ")}${suffix}`;
