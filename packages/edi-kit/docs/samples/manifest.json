@@ -1,0 +1,41 @@
+{
+  "package": "@sunbrook/edi-kit",
+  "description": "Canonical EDI-856 and SSCC-18 partner sample manifest validated in CI",
+  "samples": [
+    {
+      "relativePath": "edi856-sotpi-basic.edi",
+      "x12Version": "004010",
+      "expectedPallets": 1
+    },
+    {
+      "relativePath": "edi856-sopi-basic.edi",
+      "x12Version": "004010",
+      "expectedPallets": 1
+    },
+    {
+      "relativePath": "edi856-sscc-single-pallet.edi",
+      "x12Version": "004010",
+      "expectedPallets": 1
+    },
+    {
+      "relativePath": "edi856-sscc-multi-pallet.edi",
+      "x12Version": "004010",
+      "expectedPallets": 2
+    },
+    {
+      "relativePath": "edi856-crossdock-sscc.edi",
+      "x12Version": "005010",
+      "expectedPallets": 1
+    },
+    {
+      "relativePath": "edi856-isa16-gt-pallet.edi",
+      "x12Version": "005010",
+      "expectedPallets": 1
+    },
+    {
+      "relativePath": "edi856-sscc-mixed-lot.edi",
+      "x12Version": "005010",
+      "expectedPallets": 1
+    }
+  ]
+}
