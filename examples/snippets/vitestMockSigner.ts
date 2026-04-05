@@ -5,6 +5,7 @@ export interface MockWebhookOptions {
   secret: string;
   timestampOffsetSeconds?: number;
   tamperBody?: boolean;
+  clockFn?: () => number;
 }
 
 export interface SignedMockWebhook {
@@ -13,7 +14,8 @@ export interface SignedMockWebhook {
 }
 
 export function buildSignedWebhookCall(opts: MockWebhookOptions): SignedMockWebhook {
-  const nowSeconds = Math.floor(Date.now() / 1000) + (opts.timestampOffsetSeconds ?? 0);
+  const nowMs = (opts.clockFn ?? Date.now)();
+  const nowSeconds = Math.floor(nowMs / 1000) + (opts.timestampOffsetSeconds ?? 0);
   const timestamp = String(nowSeconds);
   const serialized = JSON.stringify(opts.payload);
   const signedBytes = Buffer.from(serialized, "utf8");
