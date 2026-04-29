@@ -1,0 +1,7 @@
+{
+  "mode": "single_frame",
+  "retry_delay_ms": 4500,
+  "max_attempts": 3,
+  "drop_on_exhaustion": true,
+  "suppress_duplicate_keys": true
+}

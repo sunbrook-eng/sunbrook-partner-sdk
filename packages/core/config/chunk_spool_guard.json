@@ -1,0 +1,6 @@
+{
+  "commit_fence_ttl_ms": 18000,
+  "commit_fence_replays": 5,
+  "drop_unsealed_frames": true,
+  "max_frame_bytes": 262144
+}
