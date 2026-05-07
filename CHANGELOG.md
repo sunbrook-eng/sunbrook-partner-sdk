@@ -2,6 +2,41 @@
 
 All notable changes to `sunbrook-partner-sdk` are recorded in this file.
 
+## [2.4.2](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.4.1...v2.4.2) (2026-05-07)
+
+### Features
+
+* Add Vitest mock webhook signer snippet and partner testing guide ([#422](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/422)) ([9e31fd2](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31fd2c07955f4fc3f55a96ffeecce2163af98c))
+* Unwrap nested invalid_union errors in SunbrookValidationError ([#429](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/429)) ([9e31c90](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c90755fb623d5ec536b0778ebdb3086369e4))
+* Add HTTP 503 reconnect-floor and storm-spread tests ([#443](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/443)) ([9e31ff9](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31ff9719a50f82f823f2b93b0ee1a44e41fa32))
+* Add encrypted PKCS#8 client-certificate tests, PEM whitespace edge cases, and key management guide ([#454](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/454)) ([9e31ea9](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31ea97bf88193851c84807e7e97f8a4d253843))
+* Add Express and Fastify raw-body HMAC-SHA512 webhook examples and triage guide ([#467](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/467)) ([9e311ab](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e311abd8e64ebc628f88b4e79aff7811cab05dd))
+
+### Bug Fixes
+
+* Respect custom UNA release character across EDIFACT segment, element, and component splitting ([#419](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/419)) ([9e3173f](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3173f8d8fbab7e4c1b93349f1b8614e94fce75))
+* Preserve indexed field paths and cap redacted summary messages in SunbrookValidationError ([#423](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/423)) ([9e31000](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e310008972a0365804b251b08500feb46180be1))
+* Enforce minimum jittered backoff floor on events HTTP 503 reconnects ([#437](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/437)) ([9e31304](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31304365e92df6ccb507dd257f1e8044c99c2b))
+* Support encrypted PKCS#8 PEM keys, Buffer passphrases, and clean decrypt errors in partner-mtls ([#446](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/446)) ([9e3173d](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e3173df278fa99f4c243a290229db08c3b74705))
+* Scope fresh AbortController per case in events replay suites ([#458](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/458)) ([9e31b05](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31b05a443d303f6b6691f7121ddda211075ba8))
+* Verify dist/index.d.ts outputs before invoking API Extractor in CI ([#471](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/471)) ([9e31d49](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31d49dc6d09b750f9ce00694ffb3e98464032c))
+* Fix UTF-8 multi-byte character truncation in webhook payload preview logs (v2.4.2) ([#474](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/474)) ([9e314e3](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e314e3c35c4a918db06f132255217d9612546b8))
+
+### Maintenance & Testing
+
+* Add EDI-856 ISA16 composite sample interchanges and GS1 GTIN/SSCC barcode guide ([#414](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/414)) ([9e312be](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e312be96d14f286c1323809e03fe99dd04e0ee2))
+* Normalize POSIX paths in EDI-856 sample verifier script and manifest ([#434](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/434)) ([9e31e58](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e5865c5e2593ccdc10f7c49bc4971a93d75c))
+* Inject explicit clockFn into vitestMockSigner snippet and freeze Vitest system time ([#444](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/444)) ([9e31e6c](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31e6c88f864298fc5ec3cc558e5dfff0580d75))
+
+### Dependencies
+
+* build(deps): bump zod from 3.24.5 to 3.24.6 ([#407](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/407)) ([9e31074](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e310742bf20c1eed4a04f1c08820d51e9eeafcc))
+* build(deps-dev): bump vitest from 2.1.11 to 2.1.12 ([#420](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/420)) ([9e31cc5](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31cc5ebfdcefa0c2e9500e4d88a3e434ebc5fa))
+* ci(deps): bump actions/setup-node from 4.2.3 to 4.2.4 ([#430](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/430)) ([9e31c1f](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c1f88b3c8440cc692fc0dc5135ece5ace87f))
+* build(deps): bump ioredis from 5.5.3 to 5.5.4 ([#442](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/442)) ([9e319f1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e319f1b8dcae6bb56c34cd1d7b26afd77067e3d))
+* build(deps): bump fastify from 5.3.5 to 5.3.6 ([#449](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/449)) ([9e317d6](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e317d6ce79ae7fec7719928263775ef585c7acc))
+* build(deps): bump undici from 7.3.3 to 7.3.4 ([#459](https://github.com/sunbrook-eng/sunbrook-partner-sdk/pull/459)) ([9e31c15](https://github.com/sunbrook-eng/sunbrook-partner-sdk/commit/9e31c1506cf464fafd1fdc4889d20ba57c07661f))
+
 ## [2.4.1](https://github.com/sunbrook-eng/sunbrook-partner-sdk/compare/v2.4.0...v2.4.1) (2026-02-28)
 
 ### Features
