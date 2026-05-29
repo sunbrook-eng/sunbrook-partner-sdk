@@ -16,6 +16,12 @@ Announced breaking changes, runtime support drops, and partner upgrade timelines
 
 All `@sunbrook/events` and catalog list endpoints moved from numeric `offset` paging to opaque `cursor` tokens.
 
+## Legacy `v1` Webhook Replay CLI Flags Retirement
+
+- **Effective date:** July 1, 2026
+
+Legacy `--replay-v1` CLI flags are retired on July 1, 2026; callers should migrate to the cursor-based replay helpers documented under `examples/migrations/`.
+
 ---
 
 Upcoming transport, authentication, and SDK protocol upgrade schedules are posted on this page once finalized. Dates not yet listed here are still unconfirmed.
