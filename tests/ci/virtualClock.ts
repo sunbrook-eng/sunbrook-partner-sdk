@@ -10,6 +10,10 @@ export class VirtualClock {
     return this.currentMs;
   }
 
+  unixSeconds(): number {
+    return Math.floor(this.currentMs / 1000);
+  }
+
   advance(deltaMs: number): void {
     if (deltaMs < 0) {
       throw new RangeError(`VirtualClock cannot move backwards by ${deltaMs}ms`);
