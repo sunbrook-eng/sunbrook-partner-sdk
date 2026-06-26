@@ -16,3 +16,8 @@ Legacy `--replay-v1` CLI flags (`--replay-v1`, `--since-id`, and `--max-batch`) 
 1. Record the ISO-8601 UTC timestamp of your last replayed event.
 2. Run one bootstrap pass with `--window-start` shifted back 60 seconds (rely on `event.id` deduplication for the overlap).
 3. Store the emitted `nextCursor` value and switch cron invocations to `--after-cursor`.
+
+## Troubleshooting
+
+- **Empty first page with `--window-start`:** Verify the timestamp is UTC (`Z` suffix) rather than local offset time.
+- **Duplicate events during switchover:** Expected for the single 60-second bootstrap overlap; handle idempotently on `event.id`.
