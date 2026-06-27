@@ -1,46 +1,31 @@
 import { SunbrookHttpError, SunbrookRateLimitError, SunbrookTimeoutError } from "./errors.js";
+import { parseRetryAfterMs, type DispatcherLike } from "./dispatcherTypes.js";
 
 export interface HttpClientOptions {
   readonly baseUrl: string;
-  readonly apiKey?: string;
-  readonly timeoutMs?: number;
-  readonly fetch?: typeof globalThis.fetch;
-  readonly defaultHeaders?: Record<string, string>;
+  readonly apiKey?: string | undefined;
+  readonly timeoutMs?: number | undefined;
+  readonly fetch?: typeof globalThis.fetch | undefined;
+  readonly dispatcher?: DispatcherLike | undefined;
+  readonly defaultHeaders?: Record<string, string> | undefined;
 }
 
 export interface RequestOptions {
-  readonly method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-  readonly headers?: Record<string, string>;
-  readonly body?: string;
-  readonly timeoutMs?: number;
-  readonly signal?: AbortSignal;
+  readonly method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | undefined;
+  readonly headers?: Record<string, string> | undefined;
+  readonly body?: string | undefined;
+  readonly timeoutMs?: number | undefined;
+  readonly signal?: AbortSignal | undefined;
 }
 
-function combineSignals(timeoutSignal: AbortSignal, callerSignal?: AbortSignal): AbortSignal {
-  if (!callerSignal) {
-    return timeoutSignal;
-  }
-  if (typeof AbortSignal.any === "function") {
-    return AbortSignal.any([timeoutSignal, callerSignal]);
-  }
-  const controller = new AbortController();
-  const onAbort = (source: AbortSignal): void => controller.abort(source.reason);
-  if (callerSignal.aborted) {
-    onAbort(callerSignal);
-  } else if (timeoutSignal.aborted) {
-    onAbort(timeoutSignal);
-  } else {
-    callerSignal.addEventListener("abort", () => onAbort(callerSignal), { once: true });
-    timeoutSignal.addEventListener("abort", () => onAbort(timeoutSignal), { once: true });
-  }
-  return controller.signal;
-}
+type UndiciRequestInit = RequestInit & { dispatcher?: DispatcherLike };
 
 export class SunbrookHttpClient {
   private readonly baseUrl: string;
   private readonly apiKey?: string;
   private readonly timeoutMs: number;
   private readonly fetchImpl: typeof globalThis.fetch;
+  private readonly dispatcher?: DispatcherLike;
   private readonly defaultHeaders: Record<string, string>;
 
   constructor(options: HttpClientOptions) {
@@ -48,6 +33,7 @@ export class SunbrookHttpClient {
     this.apiKey = options.apiKey;
     this.timeoutMs = options.timeoutMs ?? 15_000;
     this.fetchImpl = options.fetch ?? globalThis.fetch;
+    this.dispatcher = options.dispatcher;
     this.defaultHeaders = { ...(options.defaultHeaders ?? {}) };
   }
 
@@ -65,11 +51,15 @@ export class SunbrookHttpClient {
     }
 
     const timeoutSignal = AbortSignal.timeout(timeoutMs);
-    const signal = combineSignals(timeoutSignal, options.signal);
+    const signal = options.signal ? AbortSignal.any([timeoutSignal, options.signal]) : timeoutSignal;
+    const init: UndiciRequestInit = { method, headers, body: options.body, signal };
+    if (this.dispatcher) {
+      init.dispatcher = this.dispatcher;
+    }
 
     let res: Response;
     try {
-      res = await this.fetchImpl(url, { method, headers, body: options.body, signal });
+      res = await this.fetchImpl(url, init);
     } catch (err) {
       if (timeoutSignal.aborted && !options.signal?.aborted) {
         throw new SunbrookTimeoutError(`Request ${method} ${path} timed out after ${timeoutMs}ms`, timeoutMs, {
@@ -82,12 +72,11 @@ export class SunbrookHttpClient {
     const requestId = res.headers.get("x-request-id") ?? undefined;
     if (!res.ok) {
       if (res.status === 429) {
-        const ra = Number(res.headers.get("retry-after"));
         throw new SunbrookRateLimitError(`Rate limited on ${method} ${path}`, {
           method,
           url,
           requestId,
-          retryAfterMs: Number.isFinite(ra) && ra > 0 ? ra * 1000 : undefined,
+          retryAfterMs: parseRetryAfterMs(res.headers.get("retry-after")),
         });
       }
       throw new SunbrookHttpError(`HTTP ${res.status} on ${method} ${path}`, {
