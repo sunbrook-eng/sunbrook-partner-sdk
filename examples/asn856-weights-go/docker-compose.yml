@@ -1,0 +1,11 @@
+services:
+  retailer-edi:
+    build: .
+    image: retailer-edi-example:4.9.0
+    ports:
+      - "8089:8080"
+    environment:
+      RETAILER_EDI_DEFAULT_UNIT_SYSTEM: LB
+      RETAILER_EDI_INCLUDE_TARE: "true"
+      RETAILER_EDI_MAX_PALLET_LBS: "4400"
+      RETAILER_EDI_MIN_PALLET_LBS: "20"

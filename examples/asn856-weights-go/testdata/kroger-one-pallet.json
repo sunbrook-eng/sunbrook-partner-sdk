@@ -1,0 +1,7 @@
+{
+  "shipment_id": "SHP-EXAMPLE-0001",
+  "partner_id": "KROGER",
+  "pallets": [
+    {"sscc18": "001081234500000028", "case_count": 48, "net_weight_kg": 500.0, "tare_weight_kg": 27.22, "pallet_type": "CHEP_48X40"}
+  ]
+}
