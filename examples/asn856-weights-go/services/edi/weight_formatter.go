@@ -30,14 +30,14 @@ type FormattedPalletWeight struct {
 
 // ShipmentWeightSummary aggregates pallet weights across one ASN 856 shipment.
 type ShipmentWeightSummary struct {
-	ShipmentID    string
-	PartnerID     string
-	UnitCode      string
-	PalletCount   int
-	TotalCases    int
-	TotalGross    float64
-	Pallets       []FormattedPalletWeight
-	EnvelopeLines []string
+	ShipmentID    string                  `json:"shipment_id"`
+	PartnerID     string                  `json:"partner_id"`
+	UnitCode      string                  `json:"unit"`
+	PalletCount   int                     `json:"pallet_count"`
+	TotalCases    int                     `json:"total_cases"`
+	TotalGross    float64                 `json:"total_gross"`
+	Pallets       []FormattedPalletWeight `json:"pallets"`
+	EnvelopeLines []string                `json:"segments"`
 }
 
 // FormatterConfig controls delimiters and pallet weight limits.

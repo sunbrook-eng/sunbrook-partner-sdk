@@ -25,7 +25,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, "ok version=%s\n", ServerVersion)
+		_, _ = fmt.Fprintf(w, "ok version=%s\n", ServerVersion)
 	})
 	mux.HandleFunc("/v1/edi/asn856/weights", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
@@ -43,7 +43,7 @@ func main() {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(sum)
+		_ = json.NewEncoder(w).Encode(sum)
 	})
 	log.Printf("retailer-edi example %s listening on %s", ServerVersion, *listenAddr)
 	log.Fatal(http.ListenAndServe(*listenAddr, mux))
